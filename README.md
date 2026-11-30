@@ -60,6 +60,8 @@ Au premier démarrage, la base est initialisée avec `db/greenscoreweb_database.
 Compte de test : `alice@example.test` / `password123` (administrateur de l'organisation « Exemple SARL »).
 Pour repartir d'une base vierge : `docker compose down -v`.
 
+Variables d'environnement : copier `.env.example` en `.env` et le compléter. Le fichier `.env` n'est jamais versionné.
+
 ---
 
 ### English summary
