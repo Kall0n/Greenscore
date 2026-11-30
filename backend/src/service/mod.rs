@@ -1,5 +1,6 @@
 pub mod advice_service;
 pub mod auth_service;
+pub mod browsing_session_service;
 pub mod carbon_service;
 pub mod equivalent_service;
 pub mod intensity_service;
