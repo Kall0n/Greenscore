@@ -11,9 +11,7 @@ permissions:
 jobs:
   verifications:
     name: Svelte, lint et tests
-    # Pas de runner Pitlane pour les PR venant d'un fork.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: pitlane
+    runs-on: ubuntu-latest
 
     defaults:
       run:
@@ -41,3 +39,6 @@ jobs:
 
       - name: Tests Vitest (npm test, si le script existe)
         run: npm test --if-present
+
+      - name: Build de production
+        run: npm run build
