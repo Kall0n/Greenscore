@@ -14,9 +14,9 @@ Projet de BUT Informatique 3ᵉ année (SAÉ S5.01 & S6.01), IUT de Bayonne et d
 - le squelette du banc de test de précision ;
 - le **code de la version 2025-2026** (plugin, API Rust, application SvelteKit), point de départ de la v3.
 
-Le code 2025-2026 provient du commit `39e3a99` (16/04/2026) de [GreenScorePlugin-Rust-Svelte](https://github.com/green-score-plugin/GreenScorePlugin-Rust-Svelte). Il a été importé **sans son historique**, et nettoyé14-publication-open-source))#14-publication-open-source)) :
+Le code 2025-2026 provient du commit `39e3a99` (16/04/2026) de [GreenScorePlugin-Rust-Svelte](https://github.com/green-score-plugin/GreenScorePlugin-Rust-Svelte). Il a été importé **sans son historique**, et nettoyé :
 - la clé d'API Electricity Maps (S-02) a été retirée des deux plugins. **Elle reste visible dans l'historique du dépôt d'origine et doit être révoquée** ;
-- l'export de base `db/greenscoreweb_database.sql`, qui contenait des comptes réels (S-03), n'a pas été repris. Le schéma et les données de test fictives sont dans `backend/migrations/`.
+- l'export de base `db/greenscoreweb_database.sql` contenait des comptes réels (S-03). Seul le schéma, sans aucune donnée, est conservé pour Docker Compose ; les données de test fictives sont dans `db/seed.sql` et `backend/migrations/`.
 
 L'accord des auteurs précédents sur la licence reste à obtenir avant toute publication sous licence libre.
 
