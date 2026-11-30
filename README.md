@@ -28,6 +28,17 @@ L'accord des auteurs précédents sur la licence reste à obtenir avant toute pu
 | [`calc/`](calc/) | Module de calcul partagé : SWDM v4, intensité par pays (Ember), note A+–F | ✅ 45 tests, écart nul avec CO2.js (`cd calc && npm ci && npm test`) |
 | [`bench/`](bench/) | Banc de test de précision (avant / après) : protocole et modèle de corpus | 🚧 Corpus et scripts à écrire au Sprint 2 |
 
+## Environnement local (Docker Compose)
+
+```bash
+docker compose up --build
+```
+
+Lance MySQL 8.0 (port 3306), l'API Rust (http://localhost:3000) et le front SvelteKit (http://localhost:5173).
+Au premier démarrage, la base est initialisée avec les migrations de `backend/migrations/` puis le jeu de données fictif `db/seed.sql`.
+Compte de test : `alice@example.test` / `password123` (administrateur de l'organisation « Exemple SARL »).
+Pour repartir d'une base vierge : `docker compose down -v`.
+
 ## Documentation
 
 | Document | Contenu |
