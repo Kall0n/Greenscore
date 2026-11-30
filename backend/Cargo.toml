@@ -15,7 +15,7 @@ tower-sessions = "0.15.0"
 sqlx = { version = "0.8.6", features = ["runtime-tokio-rustls", "macros", "mysql", "sqlite"] }
 async-trait = "0.1.89"
 dotenvy = "0.15.7"
-time = "0.3.44"
+time = { version = "0.3.44", features = ["serde", "parsing", "formatting"] }
 bcrypt = "0.19.0"
 tower-http = { version = "0.6.6", features = ["cors", "trace"] }
 serde = { version = "1.0.228", features = ["derive"] }
