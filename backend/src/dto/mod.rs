@@ -1,3 +1,4 @@
+pub mod browsing_session_dto;
 pub mod consumption_data_point_dto;
 pub mod equivalent_dto;
 pub mod lpc_dto;
