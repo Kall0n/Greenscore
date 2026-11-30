@@ -79,6 +79,8 @@ read -r -p "Titre de la PR [$DEFAULT_TITLE] : " TITLE
 TITLE=${TITLE:-$DEFAULT_TITLE}
 read -r -p "Comment tester (une ligne) : " HOW_TO_TEST
 read -r -p "Ce qui n'est pas fait (vide si rien) : " NOT_DONE
+echo "Si ce travail a été fait plus tôt sur ton poste sans être commité, indique la vraie période."
+read -r -p "Période réelle du travail (ex. du 12/11 au 27/11 ; vide si c'est aujourd'hui) : " WORK_PERIOD
 read -r -p "Assistant d'IA utilisé ? (vide si aucun, sinon lequel et pour quoi) : " AI_USE
 
 BODY_FILE=$(mktemp)
@@ -89,6 +91,10 @@ trap 'rm -f "$BODY_FILE"' EXIT
   while IFS='|' read -r hash _author _email subject; do
     echo "- $subject ($hash)"
   done <<< "$COMMITS"
+  if [[ -n "$WORK_PERIOD" ]]; then
+    echo
+    echo "Travail réalisé sur mon poste $WORK_PERIOD, versionné et déposé le $(date +%d/%m/%Y)."
+  fi
   echo
   echo "## Ticket Plane"
   echo
