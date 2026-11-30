@@ -39,6 +39,8 @@ Au premier démarrage, la base est initialisée avec les migrations de `backend/
 Compte de test : `alice@example.test` / `password123` (administrateur de l'organisation « Exemple SARL »).
 Pour repartir d'une base vierge : `docker compose down -v`.
 
+Les secrets (accès base de données, clé Electricity Maps…) se configurent par variables d'environnement : copiez le modèle versionné `cp .env.example .env` et remplacez les valeurs factices. Le `.env` n'est jamais versionné.
+
 ## Documentation
 
 | Document | Contenu |
