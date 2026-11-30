@@ -49,6 +49,19 @@ L'accord des auteurs précédents sur la licence reste à obtenir avant toute pu
 
 ---
 
+## Environnement local (Docker Compose)
+
+```bash
+docker compose up --build
+```
+
+Lance MySQL 8.0 (port 3306), l'API Rust (http://localhost:3000) et le front SvelteKit (http://localhost:5173).
+Au premier démarrage, la base est initialisée avec `db/greenscoreweb_database.sql` puis le jeu de données fictif `db/seed.sql`.
+Compte de test : `alice@example.test` / `password123` (administrateur de l'organisation « Exemple SARL »).
+Pour repartir d'une base vierge : `docker compose down -v`.
+
+---
+
 ### English summary
 
 GreenScore Web is a browser extension and web application that estimates the carbon footprint of web pages and multi-page browsing sessions. It uses the public **Sustainable Web Design Model v4** (via CO2.js), with privacy by design (no full URLs, pseudonymised daily aggregates, k-anonymous open data). Design documents are currently in French; English versions will follow before the open source release.
