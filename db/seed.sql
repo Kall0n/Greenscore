@@ -1,5 +1,5 @@
 -- Jeu de données fictif pour l'environnement local (aucune donnée réelle).
--- Chargé après db/greenscoreweb_database.sql (qui fournit advice et equivalent).
+-- Chargé après backend/migrations/ (qui fournit advice et equivalent).
 -- Comptes de test : mot de passe "password123" pour tous.
 USE greenscoreweb_database;
 
