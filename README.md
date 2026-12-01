@@ -28,6 +28,30 @@ L'accord des auteurs précédents sur la licence reste à obtenir avant toute pu
 | [`calc/`](calc/) | Module de calcul partagé : SWDM v4, intensité par pays (Ember), note A+–F | ✅ 45 tests, écart nul avec CO2.js (`cd calc && npm ci && npm test`) |
 | [`bench/`](bench/) | Banc de test de précision (avant / après) : protocole et modèle de corpus | 🚧 Corpus et scripts à écrire au Sprint 2 |
 
+## Environnement local (Docker Compose)
+
+```bash
+docker compose up --build
+```
+
+Lance MySQL 8.0 (port 3306), l'API Rust (http://localhost:3000) et le front SvelteKit (http://localhost:5173).
+Au premier démarrage, la base est initialisée avec les migrations de `backend/migrations/` puis le jeu de données fictif `db/seed.sql`.
+Compte de test : `alice@example.test` / `password123` (administrateur de l'organisation « Exemple SARL »).
+Pour repartir d'une base vierge : `docker compose down -v`.
+
+Les secrets (accès base de données, clé Electricity Maps…) se configurent par variables d'environnement : copiez le modèle versionné `cp .env.example .env` et remplacez les valeurs factices. Le `.env` n'est jamais versionné.
+
+## Hooks pre-commit
+
+Le dépôt utilise [pre-commit](https://pre-commit.com/). Pour l'activer une fois après le clone :
+
+```bash
+pip install pre-commit   # ou : sudo apt install pre-commit
+pre-commit install
+```
+
+Au commit, les hooks vérifient `cargo fmt`, ESLint sur le front, les conflits de merge, les gros fichiers et les clés privées. Au push, ils lancent aussi `cargo clippy`, `svelte-check` et `vitest`, comme la CI. Pour tout lancer à la main : `pre-commit run --all-files --hook-stage pre-push`. Les dépendances du front (`npm ci` dans `frontend/`) doivent être installées.
+
 ## Documentation
 
 | Document | Contenu |
