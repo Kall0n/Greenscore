@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "GreenScore Web API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
