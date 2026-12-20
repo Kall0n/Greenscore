@@ -1,0 +1,23 @@
+meta {
+  name: Estimate Page (public)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/plugin/estimate
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url_domain": "lemonde.fr",
+    "country": "FR",
+    "queries_quantity": 48,
+    "data_transferred": 2150000,
+    "resources": 3400000,
+    "loading_time": 1.84,
+    "dom_size": 1320
+  }
+}
